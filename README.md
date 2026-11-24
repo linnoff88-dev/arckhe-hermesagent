@@ -1,4 +1,4 @@
-﻿# ðŸª½ Hermes Agent â€” Curso Completo AvanÃ§ado
+# ðŸª½ Hermes Agent â€” Curso Completo AvanÃ§ado
 
 <div align="center">
   <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
@@ -6,9 +6,9 @@
 </div>
 
 
-Curso completo em portuguÃªs sobre o **Hermes Agent** da [Nous Research](https://github.com/NousResearch/hermes-agent), no formato INEMA.CLUB.
+Curso completo em portuguÃªs sobre o **Hermes Agent** da [Nous Research](https://github.com/NousResearch/hermes-agent), no formato ARCKHÉ AI.
 
-**Acesse o curso:** https://inematds.github.io/hermesagent/
+**Acesse o curso:** https://linnoff88-dev.github.io/
 
 ## Estrutura
 
@@ -26,7 +26,7 @@ Curso completo em portuguÃªs sobre o **Hermes Agent** da [Nous Research](https
 ## Como rodar localmente
 
 ```bash
-git clone https://github.com/inematds/hermesagent.git
+git clone https://github.com/linnoff88-dev/hermesagent.git
 cd hermesagent
 python3 -m http.server 8000
 # abra http://localhost:8000
