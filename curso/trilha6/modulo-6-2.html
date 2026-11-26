@@ -81,10 +81,10 @@
       <div class="flex items-center space-x-1 sm:space-x-2">
         <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
         <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Arquitetura</span></a>
-        <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Instalação</span></a>
-        <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Manutenção</span></a>
+        <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Instalaçêo</span></a>
+        <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Manutençêo</span></a>
         <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Deploy</span></a>
-        <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-rose-400 bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Extensão</span></a>
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-rose-400 bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Extensêo</span></a>
         <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
           <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
           <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
@@ -124,7 +124,7 @@
       <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl">1</span>
       <h2 class="text-2xl font-bold">🔌 MCP servers</h2>
     </div>
-    <p class="text-neutral-300 mb-6 leading-relaxed"><strong class="text-rose-400">Model Context Protocol</strong> é um padrão aberto da Anthropic para conectar agentes a fontes de dados e ferramentas externas. Hermes conecta a qualquer MCP server (stdio ou SSE) declarativamente, abrindo todo o ecossistema MCP — filesystem, GitHub, Postgres, Slack, web search e centenas mais.</p>
+    <p class="text-neutral-300 mb-6 leading-relaxed"><strong class="text-rose-400">Model Context Protocol</strong> é um padrêo aberto da Anthropic para conectar agentes a fontes de dados e ferramentas externas. Hermes conecta a qualquer MCP server (stdio ou SSE) declarativamente, abrindo todo o ecossistema MCP — filesystem, GitHub, Postgres, Slack, web search e centenas mais.</p>
 
     <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6 overflow-x-auto">
       <pre class="text-sm text-emerald-400 font-mono"><code># ~/.hermes/config.yaml
@@ -170,7 +170,7 @@ mcpServers:
       <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl">2</span>
       <h2 class="text-2xl font-bold">🛠️ Tool Gateway</h2>
     </div>
-    <p class="text-neutral-300 mb-6 leading-relaxed">Quando você quer lógica imperativa rápida — chamar uma API interna, ler um banco, processar dados — sem o overhead de empacotar um MCP server, use o <strong class="text-rose-400">Tool Gateway</strong>. Decore uma função Python com <code>@hermes.tool</code> e o schema é inferido por type hints.</p>
+    <p class="text-neutral-300 mb-6 leading-relaxed">Quando você quer lógica imperativa rápida — chamar uma API interna, ler um banco, processar dados — sem o overhead de empacotar um MCP server, use o <strong class="text-rose-400">Tool Gateway</strong>. Decore uma funçêo Python com <code>@hermes.tool</code> e o schema é inferido por type hints.</p>
 
     <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6 overflow-x-auto">
       <pre class="text-sm text-emerald-400 font-mono"><code># ~/.hermes/tools/internal.py
@@ -218,9 +218,9 @@ def jira_create_ticket(
       <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Quando usar o quê</h3>
       <ul class="space-y-2 text-neutral-300">
         <li><strong>Skill:</strong> processo multi-passo, instruções para o modelo</li>
-        <li><strong>Tool Gateway:</strong> 1 função imperativa, chamada de API/DB interna</li>
+        <li><strong>Tool Gateway:</strong> 1 funçêo imperativa, chamada de API/DB interna</li>
         <li><strong>MCP server:</strong> capacidade compartilhada entre múltiplos agentes/projetos</li>
-        <li><strong>Channel:</strong> integração com plataforma de mensagem nova</li>
+        <li><strong>Channel:</strong> integraçêo com plataforma de mensagem nova</li>
       </ul>
     </div>
   </section>
@@ -231,7 +231,7 @@ def jira_create_ticket(
       <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl">3</span>
       <h2 class="text-2xl font-bold">📡 Adicionar novo canal</h2>
     </div>
-    <p class="text-neutral-300 mb-6 leading-relaxed">Um <strong class="text-rose-400">canal</strong> é o adapter entre uma plataforma de mensagem (Telegram, Discord, WhatsApp, Slack) e o core do Hermes. Implementa uma interface mínima — receber mensagem, enviar resposta — e o agente passa a "morar" onde seus usuários já estão.</p>
+    <p class="text-neutral-300 mb-6 leading-relaxed">Um <strong class="text-rose-400">canal</strong> é o adapter entre uma plataforma de mensagem (Telegram, Discord, WhatsApp, Slack) e o core do Hermes. Implementa uma interface mínima — receber mensagem, enviar resposta — e o agente passa a "morar" onde seus usuários já estêo.</p>
 
     <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6 overflow-x-auto">
       <pre class="text-sm text-emerald-400 font-mono"><code># ~/.hermes/channels/discord_channel.py
@@ -284,14 +284,14 @@ class DiscordChannel(Channel):
       <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl">4</span>
       <h2 class="text-2xl font-bold">⏰ Cron jobs</h2>
     </div>
-    <p class="text-neutral-300 mb-6 leading-relaxed">Cron transforma o agente de <strong>reativo</strong> em <strong class="text-rose-400">proativo</strong>: briefings matinais, relatórios semanais, checagens periódicas de status. Hermes embute um agendador com expressão cron padrão, retry automático e logs persistentes.</p>
+    <p class="text-neutral-300 mb-6 leading-relaxed">Cron transforma o agente de <strong>reativo</strong> em <strong class="text-rose-400">proativo</strong>: briefings matinais, relatórios semanais, checagens periódicas de status. Hermes embute um agendador com expressêo cron padrêo, retry automático e logs persistentes.</p>
 
     <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6 overflow-x-auto">
       <pre class="text-sm text-emerald-400 font-mono"><code># Briefing às 9h em dias úteis, executa a skill morning-briefing
 $ hermes cron add "0 9 * * 1-5" --skill morning-briefing \
     --channel telegram --user @nei
 
-✓ Job criado: cron-7f3a (próxima execução: amanhã 09:00 BRT)
+✓ Job criado: cron-7f3a (próxima execuçêo: amanhê 09:00 BRT)
 
 # Listar jobs
 $ hermes cron list
@@ -309,7 +309,7 @@ $ hermes cron rm cron-7f3a</code></pre>
 
     <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
       <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica: timezone explícito</h3>
-      <p class="text-neutral-300">Por default Hermes usa o TZ do sistema. Em servidor em UTC isso te trai. Passe <code>--tz America/Sao_Paulo</code> ao criar o job para deixar explícito e evitar surpresa no horário de verão.</p>
+      <p class="text-neutral-300">Por default Hermes usa o TZ do sistema. Em servidor em UTC isso te trai. Passe <code>--tz America/Sao_Paulo</code> ao criar o job para deixar explícito e evitar surpresa no horário de verêo.</p>
     </div>
   </section>
 
@@ -319,15 +319,15 @@ $ hermes cron rm cron-7f3a</code></pre>
       <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl">5</span>
       <h2 class="text-2xl font-bold">🤝 Contribuindo</h2>
     </div>
-    <p class="text-neutral-300 mb-6 leading-relaxed">Bug que você encontrou hoje é bug que <strong>todo mundo</strong> terá amanhã. Devolver para o upstream multiplica seu impacto. O repo é <a href="https://github.com/NousResearch/hermes-agent" target="_blank" class="text-rose-400 hover:underline">github.com/NousResearch/hermes-agent</a> e segue fluxo open source padrão.</p>
+    <p class="text-neutral-300 mb-6 leading-relaxed">Bug que você encontrou hoje é bug que <strong>todo mundo</strong> terá amanhê. Devolver para o upstream multiplica seu impacto. O repo é <a href="https://github.com/NousResearch/hermes-agent" target="_blank" class="text-rose-400 hover:underline">github.com/NousResearch/hermes-agent</a> e segue fluxo open source padrêo.</p>
 
     <div class="space-y-6 mb-6">
       <div class="flex items-start space-x-4">
         <div class="flex-shrink-0 w-12 h-12 rounded-full bg-rose-500/20 flex items-center justify-center"><span class="text-rose-400 font-bold">1</span></div>
         <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
           <h4 class="font-semibold text-white mb-2">Issue primeiro</h4>
-          <p class="text-sm text-neutral-400 mb-3">Discussão antes de código</p>
-          <p class="text-neutral-300 text-sm">Para mudanças não-triviais, abra issue descrevendo problema + proposta. Evita PR fechado por estar fora de escopo.</p>
+          <p class="text-sm text-neutral-400 mb-3">Discussêo antes de código</p>
+          <p class="text-neutral-300 text-sm">Para mudanças nêo-triviais, abra issue descrevendo problema + proposta. Evita PR fechado por estar fora de escopo.</p>
         </div>
       </div>
       <div class="flex items-start space-x-4">
@@ -335,7 +335,7 @@ $ hermes cron rm cron-7f3a</code></pre>
         <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
           <h4 class="font-semibold text-white mb-2">Fork + branch</h4>
           <p class="text-sm text-neutral-400 mb-3">Branch descritiva</p>
-          <p class="text-neutral-300 text-sm"><code>git checkout -b fix/cron-tz-handling</code>. Não trabalhe direto em <code>main</code> do seu fork.</p>
+          <p class="text-neutral-300 text-sm"><code>git checkout -b fix/cron-tz-handling</code>. Nêo trabalhe direto em <code>main</code> do seu fork.</p>
         </div>
       </div>
       <div class="flex items-start space-x-4">
@@ -359,7 +359,7 @@ $ hermes cron rm cron-7f3a</code></pre>
         <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
           <h4 class="font-semibold text-white mb-2">Review</h4>
           <p class="text-sm text-neutral-400 mb-3">Responda rápido</p>
-          <p class="text-neutral-300 text-sm">Maintainers comentam — não vire defensivo, ajuste e responda. PRs ficam órfãos quando autor some.</p>
+          <p class="text-neutral-300 text-sm">Maintainers comentam — nêo vire defensivo, ajuste e responda. PRs ficam órfêos quando autor some.</p>
         </div>
       </div>
       <div class="flex items-start space-x-4">
@@ -383,9 +383,9 @@ $ hermes cron rm cron-7f3a</code></pre>
         </ul>
       </div>
       <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-        <h4 class="font-bold text-red-400 mb-4">✗ O que NÃO fazer</h4>
+        <h4 class="font-bold text-red-400 mb-4">✗ O que NêO fazer</h4>
         <ul class="space-y-3 text-neutral-300 text-sm">
-          <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Breaking change sem discussão</span></li>
+          <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Breaking change sem discussêo</span></li>
           <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>PR de 50 arquivos misturando tudo</span></li>
           <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"refactor geral" sem motivo claro</span></li>
           <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Ignorar reviews por semanas</span></li>
@@ -394,7 +394,7 @@ $ hermes cron rm cron-7f3a</code></pre>
     </div>
 
     <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-      <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Atenção: licença MIT</h3>
+      <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Atençêo: licença MIT</h3>
       <p class="text-neutral-300">Hermes Agent é MIT. Se você fizer fork ou redistribuir (mesmo modificado), <strong>mantenha o LICENSE original</strong> e os avisos de copyright. É curto, é trivial — e é obrigatório.</p>
     </div>
   </section>
@@ -421,7 +421,7 @@ $ hermes cron rm cron-7f3a</code></pre>
 
     <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
       <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica: Discord é o primeiro stop</h3>
-      <p class="text-neutral-300">Antes de abrir issue, faça search no Discord. 70% das dúvidas já foram respondidas. Quando perguntar, traga MRE (mínimo, reproduzível, exemplo): versão, comando, output, expected. Retribua respondendo outros — é assim que reputação se forma e maintainers te notam.</p>
+      <p class="text-neutral-300">Antes de abrir issue, faça search no Discord. 70% das dúvidas já foram respondidas. Quando perguntar, traga MRE (mínimo, reproduzível, exemplo): versêo, comando, output, expected. Retribua respondendo outros — é assim que reputaçêo se forma e maintainers te notam.</p>
     </div>
   </section>
 
@@ -432,8 +432,8 @@ $ hermes cron rm cron-7f3a</code></pre>
       <div class="space-y-4 mb-8">
         <div class="flex items-start space-x-3"><span class="text-emerald-400 text-xl">✓</span><div><strong class="text-white">MCP servers:</strong> <span class="text-neutral-300">conecte qualquer fonte externa declarativamente via <code>mcpServers</code> no YAML.</span></div></div>
         <div class="flex items-start space-x-3"><span class="text-emerald-400 text-xl">✓</span><div><strong class="text-white">Tool Gateway:</strong> <span class="text-neutral-300">decore Python com <code>@hermes.tool</code> — type hints viram schema, docstring vira description.</span></div></div>
-        <div class="flex items-start space-x-3"><span class="text-emerald-400 text-xl">✓</span><div><strong class="text-white">Canais novos:</strong> <span class="text-neutral-300">implemente <code>on_message</code> + <code>send_message</code> e o agente mora onde seus usuários estão.</span></div></div>
-        <div class="flex items-start space-x-3"><span class="text-emerald-400 text-xl">✓</span><div><strong class="text-white">Cron:</strong> <span class="text-neutral-300">expressão cron + skill alvo = agente proativo. Sempre passe <code>--tz</code> explícito.</span></div></div>
+        <div class="flex items-start space-x-3"><span class="text-emerald-400 text-xl">✓</span><div><strong class="text-white">Canais novos:</strong> <span class="text-neutral-300">implemente <code>on_message</code> + <code>send_message</code> e o agente mora onde seus usuários estêo.</span></div></div>
+        <div class="flex items-start space-x-3"><span class="text-emerald-400 text-xl">✓</span><div><strong class="text-white">Cron:</strong> <span class="text-neutral-300">expressêo cron + skill alvo = agente proativo. Sempre passe <code>--tz</code> explícito.</span></div></div>
         <div class="flex items-start space-x-3"><span class="text-emerald-400 text-xl">✓</span><div><strong class="text-white">Contribuir:</strong> <span class="text-neutral-300">issue antes de PR grande, testes verdes, PR pequeno e focado, mantenha LICENSE MIT.</span></div></div>
         <div class="flex items-start space-x-3"><span class="text-emerald-400 text-xl">✓</span><div><strong class="text-white">Comunidade:</strong> <span class="text-neutral-300">Discord Nous Research é first stop; search antes de perguntar, retribua respondendo outros.</span></div></div>
       </div>

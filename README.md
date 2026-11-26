@@ -1,4 +1,4 @@
-# ðŸª½ Hermes Agent â€” Curso Completo AvanÃ§ado
+# ê°Å¸ÂªÂ½ Hermes Agent ê¢â¬â Curso Completo AvanêÂ§ado
 
 <div align="center">
   <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
@@ -6,22 +6,22 @@
 </div>
 
 
-Curso completo em portuguÃªs sobre o **Hermes Agent** da [Nous Research](https://github.com/NousResearch/hermes-agent), no formato ARCKHÉ AI.
+Curso completo em portuguêÂªs sobre o **Hermes Agent** da [Nous Research](https://github.com/NousResearch/hermes-agent), no formato ARCKHê AI.
 
 **Acesse o curso:** https://linnoff88-dev.github.io/
 
 ## Estrutura
 
-6 trilhas progressivas Â· **24 mÃ³dulos** Â· **144 tÃ³picos** Â· **~21h** de conteÃºdo
+6 trilhas progressivas êÂ· **24 mêÂ³dulos** êÂ· **144 têÂ³picos** êÂ· **~21h** de conteêÂºdo
 
-| Trilha | Tema | MÃ³dulos | DuraÃ§Ã£o |
+| Trilha | Tema | MêÂ³dulos | DuraêÂ§êÂ£o |
 |--------|------|---------|---------|
-| T1 ðŸª½ Fundamentos | DefiniÃ§Ã£o, posicionamento, casos, glossÃ¡rio, estudo de caso 30 dias | 4 | ~3h |
-| T2 ðŸ—ï¸ Arquitetura | TUI, gateway, MCP, memÃ³ria, FTS5, anatomia de requisiÃ§Ã£o, seguranÃ§a | 4 | ~4h |
-| T3 âš™ï¸ InstalaÃ§Ã£o | Linux/macOS/WSL2/Termux/Windows, providers, multi-tenancy, top 20 erros | 4 | ~3h |
-| T4 ðŸ› ï¸ ManutenÃ§Ã£o | doctor/update/logs/backup/security + custos (-60%) + upgrade strategy | 4 | ~3h |
-| T5 ðŸš€ Deployment | 7 backends, AWS Bedrock AgentCore, observabilidade OTel, CI/CD GitHub Actions | 4 | ~4h |
-| T6 ðŸ§© Extensibilidade | Skills + MCP + Tool Gateway + padrÃµes avanÃ§ados + MCP server prÃ³prio | 4 | ~4h |
+| T1 ê°Å¸ÂªÂ½ Fundamentos | DefiniêÂ§êÂ£o, posicionamento, casos, glossêÂ¡rio, estudo de caso 30 dias | 4 | ~3h |
+| T2 ê°Å¸Ââê¯Â¸Â Arquitetura | TUI, gateway, MCP, memêÂ³ria, FTS5, anatomia de requisiêÂ§êÂ£o, seguranêÂ§a | 4 | ~4h |
+| T3 ê¢Å¡â¢ê¯Â¸Â InstalaêÂ§êÂ£o | Linux/macOS/WSL2/Termux/Windows, providers, multi-tenancy, top 20 erros | 4 | ~3h |
+| T4 ê°Å¸âºÂ ê¯Â¸Â ManutenêÂ§êÂ£o | doctor/update/logs/backup/security + custos (-60%) + upgrade strategy | 4 | ~3h |
+| T5 ê°Å¸Å¡â¬ Deployment | 7 backends, AWS Bedrock AgentCore, observabilidade OTel, CI/CD GitHub Actions | 4 | ~4h |
+| T6 ê°Å¸Â§Â© Extensibilidade | Skills + MCP + Tool Gateway + padrêÂµes avanêÂ§ados + MCP server prêÂ³prio | 4 | ~4h |
 
 ## Como rodar localmente
 
@@ -32,20 +32,20 @@ python3 -m http.server 8000
 # abra http://localhost:8000
 ```
 
-Site estÃ¡tico puro (HTML + Tailwind via CDN). Sem build step.
+Site estêÂ¡tico puro (HTML + Tailwind via CDN). Sem build step.
 
 ## Sobre o material
 
-Material educacional independente. Hermes Agent Ã© projeto open source (MIT) da Nous Research. ReferÃªncias:
+Material educacional independente. Hermes Agent êÂ© projeto open source (MIT) da Nous Research. ReferêÂªncias:
 
-- RepositÃ³rio: https://github.com/NousResearch/hermes-agent
+- RepositêÂ³rio: https://github.com/NousResearch/hermes-agent
 - Docs oficiais: https://hermes-agent.nousresearch.com/docs/
 - AWS Sample: https://github.com/aws-samples/sample-host-hermesagent-on-amazon-bedrock-agentcore
 - Discord: https://discord.gg/NousResearch
 
-## LicenÃ§a
+## LicenêÂ§a
 
-CC BY-SA 4.0 â€” use, adapte, compartilhe com atribuiÃ§Ã£o.
+CC BY-SA 4.0 ê¢â¬â use, adapte, compartilhe com atribuiêÂ§êÂ£o.
 
 ---
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 4.1 — Diagnóstico e atualização | Hermes Agent</title>
+  <title>Módulo 4.1 — Diagnóstico e atualizaçêo | Hermes Agent</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#FACC15', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
@@ -81,10 +81,10 @@
       <div class="flex items-center space-x-1 sm:space-x-2">
         <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
         <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Arquitetura</span></a>
-        <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Instalação</span></a>
-        <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-amber-400 bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Manutenção</span></a>
+        <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Instalaçêo</span></a>
+        <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-amber-400 bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Manutençêo</span></a>
         <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Deploy</span></a>
-        <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Extensão</span></a>
+        <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Extensêo</span></a>
         <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
           <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
           <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
@@ -105,7 +105,7 @@
 <header class="bg-gradient-to-br from-amber-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
     <span class="inline-block px-3 py-1 bg-amber-500/20 text-amber-400 text-xs font-semibold rounded-full mb-4">MÓDULO 4.1</span>
-    <h1 class="text-3xl sm:text-4xl font-bold mb-4">🩺 Diagnóstico e atualização</h1>
+    <h1 class="text-3xl sm:text-4xl font-bold mb-4">🩺 Diagnóstico e atualizaçêo</h1>
     <p class="text-lg text-neutral-400 max-w-3xl">Antes de pedir socorro, rode <code class="text-amber-400">hermes doctor</code>. Antes de atualizar, leia o changelog. Antes de debugar no escuro, ative <code class="text-amber-400">HERMES_DEBUG=1</code>. Este módulo cobre as ferramentas de diagnóstico, o ciclo de update seguro, a leitura prática de logs e o rollback quando algo dá errado.</p>
     <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
       <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div>
@@ -124,7 +124,7 @@
       <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">1</span>
       <h2 class="text-2xl font-bold">🩺 hermes doctor — Checagem automática</h2>
     </div>
-    <p class="text-neutral-300 mb-6 leading-relaxed">O <strong class="text-amber-400">hermes doctor</strong> é a primeira ferramenta de qualquer plantão. Em poucos segundos ele audita Python, dependências, API keys, permissões do diretório <code class="text-amber-400">~/.hermes/</code>, integridade do SQLite e conectividade com cada provedor LLM configurado. Cada item sai com ✓ (ok), ⚠ (aviso) ou ✗ (falha).</p>
+    <p class="text-neutral-300 mb-6 leading-relaxed">O <strong class="text-amber-400">hermes doctor</strong> é a primeira ferramenta de qualquer plantêo. Em poucos segundos ele audita Python, dependências, API keys, permissões do diretório <code class="text-amber-400">~/.hermes/</code>, integridade do SQLite e conectividade com cada provedor LLM configurado. Cada item sai com ✓ (ok), ⚠ (aviso) ou ✗ (falha).</p>
 
     <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6 overflow-x-auto">
       <pre class="text-sm text-emerald-400 font-mono"><code>$ hermes doctor
@@ -138,12 +138,12 @@ Hermes Agent v0.9.4 — diagnóstico
 [CONFIG]
   ✓ Config carregada de ~/.hermes/config.yaml
   ✓ Perfil ativo: prod
-  ⚠ HERMES_LOG_LEVEL não definida (usando INFO)
+  ⚠ HERMES_LOG_LEVEL nêo definida (usando INFO)
 
 [CREDENTIALS]
   ✓ OPENROUTER_API_KEY presente (sk-or-v1-...c4a2)
   ✓ ANTHROPIC_API_KEY presente (sk-ant-...9e10)
-  ✗ TAVILY_API_KEY ausente — skill 'web_search' não funcionará
+  ✗ TAVILY_API_KEY ausente — skill 'web_search' nêo funcionará
 
 [STORAGE]
   ✓ ~/.hermes/ permissões OK (700)
@@ -171,7 +171,7 @@ Resultado: 2 avisos, 1 falha. Exit 2.</code></pre>
         </ul>
       </div>
       <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-        <h4 class="font-bold text-red-400 mb-4">✗ O que NÃO fazer</h4>
+        <h4 class="font-bold text-red-400 mb-4">✗ O que NêO fazer</h4>
         <ul class="space-y-3 text-neutral-300">
           <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Ignorar ⚠ avisos — viram ✗ falhas em pouco tempo.</span></li>
           <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Editar <code class="text-amber-400">~/.hermes/</code> com <code class="text-amber-400">sudo</code> e quebrar as permissões 700.</span></li>
@@ -183,7 +183,7 @@ Resultado: 2 avisos, 1 falha. Exit 2.</code></pre>
 
     <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
       <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica</h3>
-      <p class="text-neutral-300">No seu <code class="text-amber-400">~/.bashrc</code> / <code class="text-amber-400">~/.zshrc</code> coloque um alias: <code class="text-amber-400">alias hdoc='hermes doctor --verbose | tee ~/.hermes/last-doctor.log'</code>. Toda execução vira evidência arquivada.</p>
+      <p class="text-neutral-300">No seu <code class="text-amber-400">~/.bashrc</code> / <code class="text-amber-400">~/.zshrc</code> coloque um alias: <code class="text-amber-400">alias hdoc='hermes doctor --verbose | tee ~/.hermes/last-doctor.log'</code>. Toda execuçêo vira evidência arquivada.</p>
     </div>
   </section>
 
@@ -193,7 +193,7 @@ Resultado: 2 avisos, 1 falha. Exit 2.</code></pre>
       <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">2</span>
       <h2 class="text-2xl font-bold">⬆️ hermes update — Atualizar com segurança</h2>
     </div>
-    <p class="text-neutral-300 mb-6 leading-relaxed">Update no Hermes não é só <code class="text-amber-400">pip install -U</code>. O comando <strong class="text-amber-400">hermes update</strong> respeita o <strong>canal</strong> configurado (stable, beta, nightly), tira <strong>snapshot</strong> antes de mexer, aplica <strong>migração de schema</strong> do banco de memória quando necessário e revalida as skills instaladas. Update certo é update boring.</p>
+    <p class="text-neutral-300 mb-6 leading-relaxed">Update no Hermes nêo é só <code class="text-amber-400">pip install -U</code>. O comando <strong class="text-amber-400">hermes update</strong> respeita o <strong>canal</strong> configurado (stable, beta, nightly), tira <strong>snapshot</strong> antes de mexer, aplica <strong>migraçêo de schema</strong> do banco de memória quando necessário e revalida as skills instaladas. Update certo é update boring.</p>
 
     <div class="bg-gradient-to-br from-amber-900/30 to-dark-800 rounded-xl border border-amber-500/30 p-6 mb-6">
       <h3 class="text-lg font-semibold text-amber-400 mb-4 flex items-center"><span class="mr-2">💡</span> Fluxo recomendado de upgrade</h3>
@@ -229,8 +229,8 @@ Atualizado para 0.9.7. Rode 'hermes doctor' para validar.</code></pre>
     </div>
 
     <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-      <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Atenção: não atualize durante sessão ativa</h3>
-      <p class="text-neutral-300">Update fecha conexões e migra schema. Se houver uma sessão de agente rodando em outro terminal, ela vai falhar no meio com erro de banco. Finalize sessões abertas antes de <code class="text-amber-400">hermes update</code>.</p>
+      <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Atençêo: nêo atualize durante sessêo ativa</h3>
+      <p class="text-neutral-300">Update fecha conexões e migra schema. Se houver uma sessêo de agente rodando em outro terminal, ela vai falhar no meio com erro de banco. Finalize sessões abertas antes de <code class="text-amber-400">hermes update</code>.</p>
     </div>
   </section>
 
@@ -240,10 +240,10 @@ Atualizado para 0.9.7. Rode 'hermes doctor' para validar.</code></pre>
       <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">3</span>
       <h2 class="text-2xl font-bold">📋 Sistema de logs — Onde ficam e como ler</h2>
     </div>
-    <p class="text-neutral-300 mb-6 leading-relaxed">Hermes escreve <strong class="text-amber-400">logs estruturados JSONL</strong>: cada linha é um JSON com <code class="text-amber-400">ts</code>, <code class="text-amber-400">level</code>, <code class="text-amber-400">module</code>, <code class="text-amber-400">correlation_id</code> e <code class="text-amber-400">msg</code>. Rotação diária, retenção padrão de 14 dias, configurável em <code class="text-amber-400">config.yaml</code>.</p>
+    <p class="text-neutral-300 mb-6 leading-relaxed">Hermes escreve <strong class="text-amber-400">logs estruturados JSONL</strong>: cada linha é um JSON com <code class="text-amber-400">ts</code>, <code class="text-amber-400">level</code>, <code class="text-amber-400">module</code>, <code class="text-amber-400">correlation_id</code> e <code class="text-amber-400">msg</code>. Rotaçêo diária, retençêo padrêo de 14 dias, configurável em <code class="text-amber-400">config.yaml</code>.</p>
 
     <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-      <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Localização dos logs por SO</h3>
+      <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Localizaçêo dos logs por SO</h3>
       <ul class="space-y-2 text-neutral-300">
         <li><strong>Linux:</strong> <code class="text-blue-400">~/.hermes/logs/YYYY-MM-DD.jsonl</code></li>
         <li><strong>macOS:</strong> <code class="text-blue-400">~/Library/Logs/Hermes/YYYY-MM-DD.jsonl</code></li>
@@ -256,7 +256,7 @@ Atualizado para 0.9.7. Rode 'hermes doctor' para validar.</code></pre>
       <pre class="text-sm text-emerald-400 font-mono"><code># Últimos 50 ERROR
 $ jq -c 'select(.level == "ERROR")' ~/.hermes/logs/2026-05-24.jsonl | tail -50
 
-# Todas as linhas de uma sessão específica
+# Todas as linhas de uma sessêo específica
 $ jq -c 'select(.correlation_id == "sess_8f3e2a")' ~/.hermes/logs/*.jsonl
 
 # Tempo médio por chamada de tool
@@ -304,22 +304,22 @@ $ tail -f ~/.hermes/logs/$(date +%F).jsonl | jq .</code></pre>
         <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
           <h4 class="font-semibold text-white mb-2">Achar a causa</h4>
           <p class="text-sm text-neutral-400 mb-3">Log mostra: skill <code class="text-amber-400">web_search</code> injetou contexto com "Reply in English"</p>
-          <p class="text-neutral-300 text-sm">A skill veio do marketplace com um template hardcoded em inglês. Causa identificada em 3 minutos, não em 3 horas.</p>
+          <p class="text-neutral-300 text-sm">A skill veio do marketplace com um template hardcoded em inglês. Causa identificada em 3 minutos, nêo em 3 horas.</p>
         </div>
       </div>
       <div class="flex items-start space-x-4">
         <div class="flex-shrink-0 w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="text-amber-400 font-bold">4</span></div>
         <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-          <h4 class="font-semibold text-white mb-2">Fix e validação</h4>
+          <h4 class="font-semibold text-white mb-2">Fix e validaçêo</h4>
           <p class="text-sm text-neutral-400 mb-3">Override do template em <code class="text-amber-400">~/.hermes/skills/web_search/overrides.yaml</code></p>
-          <p class="text-neutral-300 text-sm">Reproduzir o caso, conferir o novo prompt com debug ainda ativo, depois desligar a variável em produção.</p>
+          <p class="text-neutral-300 text-sm">Reproduzir o caso, conferir o novo prompt com debug ainda ativo, depois desligar a variável em produçêo.</p>
         </div>
       </div>
     </div>
 
     <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-      <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Atenção</h3>
-      <p class="text-neutral-300">Logs em modo debug podem conter <strong>conteúdo de mensagens</strong>, <strong>system prompts</strong> e (por padrão) <strong>nomes de tools</strong>. Não envie esses logs por email/chat sem sanitizar. O Hermes mascara tokens nas variáveis sensíveis, mas não inspeciona o corpo das mensagens.</p>
+      <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Atençêo</h3>
+      <p class="text-neutral-300">Logs em modo debug podem conter <strong>conteúdo de mensagens</strong>, <strong>system prompts</strong> e (por padrêo) <strong>nomes de tools</strong>. Nêo envie esses logs por email/chat sem sanitizar. O Hermes mascara tokens nas variáveis sensíveis, mas nêo inspeciona o corpo das mensagens.</p>
     </div>
   </section>
 
@@ -334,18 +334,18 @@ $ tail -f ~/.hermes/logs/$(date +%F).jsonl | jq .</code></pre>
     <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
       <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Dados — impacto típico de cada alavanca</h3>
       <ul class="space-y-2 text-neutral-300">
-        <li><strong>Prompt caching ativado:</strong> redução de 60-80% no custo de tokens repetidos (system prompt, ferramentas).</li>
+        <li><strong>Prompt caching ativado:</strong> reduçêo de 60-80% no custo de tokens repetidos (system prompt, ferramentas).</li>
         <li><strong>Streaming on:</strong> TTFB (time-to-first-byte) cai de ~4s para ~600ms percebidos.</li>
-        <li><strong>Janela de contexto enxuta (compactação):</strong> latência p95 cai 30-50% em sessões longas.</li>
-        <li><strong>Modelo certo para a tarefa:</strong> trocar Opus por Haiku em classificação simples corta custo 90%.</li>
+        <li><strong>Janela de contexto enxuta (compactaçêo):</strong> latência p95 cai 30-50% em sessões longas.</li>
+        <li><strong>Modelo certo para a tarefa:</strong> trocar Opus por Haiku em classificaçêo simples corta custo 90%.</li>
         <li><strong>Batching de embeddings:</strong> 100 docs em 1 chamada vs 100 chamadas = 10× mais rápido.</li>
       </ul>
     </div>
 
     <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6 overflow-x-auto">
-      <pre class="text-sm text-emerald-400 font-mono"><code># Ver métricas da última sessão
+      <pre class="text-sm text-emerald-400 font-mono"><code># Ver métricas da última sessêo
 $ hermes stats --last
-Sessão sess_8f3e2a (42 min)
+Sessêo sess_8f3e2a (42 min)
   Turnos:           38
   Tokens entrada:   184.3k (cache hit: 71%)
   Tokens saída:     12.8k
@@ -357,7 +357,7 @@ Sessão sess_8f3e2a (42 min)
 
     <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
       <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica — perfis por carga</h3>
-      <p class="text-neutral-300">Crie perfis em <code class="text-amber-400">~/.hermes/profiles/</code>: um <code class="text-amber-400">fast.yaml</code> com modelo barato + janela curta para classificação, e um <code class="text-amber-400">deep.yaml</code> com modelo top + ferramentas completas para investigação. Use <code class="text-amber-400">hermes --profile fast</code> e <code class="text-amber-400">--profile deep</code> conforme a tarefa.</p>
+      <p class="text-neutral-300">Crie perfis em <code class="text-amber-400">~/.hermes/profiles/</code>: um <code class="text-amber-400">fast.yaml</code> com modelo barato + janela curta para classificaçêo, e um <code class="text-amber-400">deep.yaml</code> com modelo top + ferramentas completas para investigaçêo. Use <code class="text-amber-400">hermes --profile fast</code> e <code class="text-amber-400">--profile deep</code> conforme a tarefa.</p>
     </div>
   </section>
 
@@ -367,7 +367,7 @@ Sessão sess_8f3e2a (42 min)
       <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">6</span>
       <h2 class="text-2xl font-bold">🔄 Rollback — Desfazendo update problemático</h2>
     </div>
-    <p class="text-neutral-300 mb-6 leading-relaxed">Todo update grava um snapshot em <code class="text-amber-400">~/.hermes/snapshots/</code>. Voltar é uma linha. Snapshots contêm versão dos binários, schema do banco e <strong class="text-amber-400">cópia da memória no momento do upgrade</strong> — você não perde dados gerados depois, eles são re-migrados na direção contrária se possível.</p>
+    <p class="text-neutral-300 mb-6 leading-relaxed">Todo update grava um snapshot em <code class="text-amber-400">~/.hermes/snapshots/</code>. Voltar é uma linha. Snapshots contêm versêo dos binários, schema do banco e <strong class="text-amber-400">cópia da memória no momento do upgrade</strong> — você nêo perde dados gerados depois, eles sêo re-migrados na direçêo contrária se possível.</p>
 
     <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6 overflow-x-auto">
       <pre class="text-sm text-emerald-400 font-mono"><code>$ hermes snapshots list
@@ -379,10 +379,10 @@ $ hermes rollback --to LAST --dry-run
 [DRY-RUN] Vai voltar para v0.9.4
   Memória atual será mesclada com snapshot (3-way merge)
   Schema migrará v8 → v7 (drop do índice thread_id; sem perda de dados)
-  Skills serão revalidadas contra v0.9.4
+  Skills serêo revalidadas contra v0.9.4
 
 $ hermes rollback --to LAST
-Rollback completo. Versão atual: 0.9.4.
+Rollback completo. Versêo atual: 0.9.4.
 Rode 'hermes doctor' para validar.</code></pre>
     </div>
 
@@ -390,16 +390,16 @@ Rode 'hermes doctor' para validar.</code></pre>
       <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
         <h4 class="font-bold text-emerald-400 mb-4">✓ Rollback seguro quando…</h4>
         <ul class="space-y-3 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Versão nova quebrou skill crítica</span></li>
+          <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Versêo nova quebrou skill crítica</span></li>
           <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Latência piorou >2× sem motivo claro</span></li>
           <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Schema novo está corrompendo escrita</span></li>
           <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Você precisa de tempo para investigar com calma</span></li>
         </ul>
       </div>
       <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-        <h4 class="font-bold text-red-400 mb-4">✗ Rollback NÃO resolve quando…</h4>
+        <h4 class="font-bold text-red-400 mb-4">✗ Rollback NêO resolve quando…</h4>
         <ul class="space-y-3 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Problema é em API key (rollback não muda key)</span></li>
+          <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Problema é em API key (rollback nêo muda key)</span></li>
           <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Provedor LLM está fora do ar</span></li>
           <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Banco já estava corrompido antes</span></li>
           <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Skill custom foi reescrita depois do snapshot</span></li>
@@ -408,8 +408,8 @@ Rode 'hermes doctor' para validar.</code></pre>
     </div>
 
     <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-      <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica — política de retenção</h3>
-      <p class="text-neutral-300">Padrão guarda os últimos 5 snapshots. Para CI/CD e equipes maiores, ajuste em <code class="text-amber-400">config.yaml</code>: <code class="text-amber-400">snapshots.retain: 20</code>. Disco é barato; reverter para 3 versões atrás é caro sem snapshot.</p>
+      <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica — política de retençêo</h3>
+      <p class="text-neutral-300">Padrêo guarda os últimos 5 snapshots. Para CI/CD e equipes maiores, ajuste em <code class="text-amber-400">config.yaml</code>: <code class="text-amber-400">snapshots.retain: 20</code>. Disco é barato; reverter para 3 versões atrás é caro sem snapshot.</p>
     </div>
   </section>
 
@@ -418,10 +418,10 @@ Rode 'hermes doctor' para validar.</code></pre>
     <div class="bg-gradient-to-br from-amber-900/40 via-dark-800 to-dark-800 rounded-xl border border-amber-500/30 p-8">
       <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">✅</span> Resumo do Módulo</h2>
       <div class="space-y-4 mb-8">
-        <div class="flex items-start space-x-3"><span class="text-amber-400 font-bold">✓</span><div><strong>hermes doctor é o primeiro passo</strong> — em qualquer suspeita, rode antes de qualquer outra ação.</div></div>
+        <div class="flex items-start space-x-3"><span class="text-amber-400 font-bold">✓</span><div><strong>hermes doctor é o primeiro passo</strong> — em qualquer suspeita, rode antes de qualquer outra açêo.</div></div>
         <div class="flex items-start space-x-3"><span class="text-amber-400 font-bold">✓</span><div><strong>Update tem ritual:</strong> doctor → backup → dry-run → CHANGELOG → executar → doctor de novo.</div></div>
         <div class="flex items-start space-x-3"><span class="text-amber-400 font-bold">✓</span><div><strong>Logs JSONL</strong> em <code class="text-amber-400">~/.hermes/logs/</code> com <code class="text-amber-400">jq</code> resolvem 80% dos bugs.</div></div>
-        <div class="flex items-start space-x-3"><span class="text-amber-400 font-bold">✓</span><div><strong>HERMES_DEBUG=1</strong> mostra o prompt exato; é a ferramenta para sair de adivinhação.</div></div>
+        <div class="flex items-start space-x-3"><span class="text-amber-400 font-bold">✓</span><div><strong>HERMES_DEBUG=1</strong> mostra o prompt exato; é a ferramenta para sair de adivinhaçêo.</div></div>
         <div class="flex items-start space-x-3"><span class="text-amber-400 font-bold">✓</span><div><strong>Prompt caching + perfis</strong> derrubam custo e latência sem reescrever nada.</div></div>
         <div class="flex items-start space-x-3"><span class="text-amber-400 font-bold">✓</span><div><strong>Rollback existe</strong> e é uma linha — use sem culpa quando o update piorar as coisas.</div></div>
       </div>
