@@ -1,8 +1,8 @@
 # ê°Å¸ÂªÂ½ Hermes Agent ê¢â¬â Curso Completo AvanêÂ§ado
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
 
 
@@ -50,6 +50,6 @@ CC BY-SA 4.0 ê¢â¬â use, adapte, compartilhe com atribuiêÂ§êÂ
 ---
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
