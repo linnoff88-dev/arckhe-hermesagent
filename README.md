@@ -1,55 +1,44 @@
-# ê°Å¸ÂªÂ½ Hermes Agent ê¢â¬â Curso Completo AvanêÂ§ado
+[![arckhe-hermesagent — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-hermesagent/)
 
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+# 🪽 Hermes Agent — Curso Completo Avançado
 
+Curso completo em português sobre o **Hermes Agent** da [Nous Research](https://github.com/NousResearch/hermes-agent), no formato ARCKHÉ AI.
 
-Curso completo em portuguêÂªs sobre o **Hermes Agent** da [Nous Research](https://github.com/NousResearch/hermes-agent), no formato ARCKHê AI.
-
-**Acesse o curso:** https://linnoff88-dev.github.io/
+**Acesse o curso:** https://linnoff88-dev.github.io/arckhe-hermesagent/
 
 ## Estrutura
 
-6 trilhas progressivas êÂ· **24 mêÂ³dulos** êÂ· **144 têÂ³picos** êÂ· **~21h** de conteêÂºdo
+6 trilhas progressivas · **24 módulos** · **144 tópicos** · **~21h** de conteúdo
 
-| Trilha | Tema | MêÂ³dulos | DuraêÂ§êÂ£o |
+| Trilha | Tema | Módulos | Duração |
 |--------|------|---------|---------|
-| T1 ê°Å¸ÂªÂ½ Fundamentos | DefiniêÂ§êÂ£o, posicionamento, casos, glossêÂ¡rio, estudo de caso 30 dias | 4 | ~3h |
-| T2 ê°Å¸Ââê¯Â¸Â Arquitetura | TUI, gateway, MCP, memêÂ³ria, FTS5, anatomia de requisiêÂ§êÂ£o, seguranêÂ§a | 4 | ~4h |
-| T3 ê¢Å¡â¢ê¯Â¸Â InstalaêÂ§êÂ£o | Linux/macOS/WSL2/Termux/Windows, providers, multi-tenancy, top 20 erros | 4 | ~3h |
-| T4 ê°Å¸âºÂ ê¯Â¸Â ManutenêÂ§êÂ£o | doctor/update/logs/backup/security + custos (-60%) + upgrade strategy | 4 | ~3h |
-| T5 ê°Å¸Å¡â¬ Deployment | 7 backends, AWS Bedrock AgentCore, observabilidade OTel, CI/CD GitHub Actions | 4 | ~4h |
-| T6 ê°Å¸Â§Â© Extensibilidade | Skills + MCP + Tool Gateway + padrêÂµes avanêÂ§ados + MCP server prêÂ³prio | 4 | ~4h |
+| T1 🪽 Fundamentos | Definição, posicionamento, casos, glossário, estudo de caso 30 dias | 4 | ~3h |
+| T2 🏗️ Arquitetura | TUI, gateway, MCP, memória, FTS5, anatomia de requisição, segurança | 4 | ~4h |
+| T3 ⚙️ Instalação | Linux/macOS/WSL2/Termux/Windows, providers, multi-tenancy, top 20 erros | 4 | ~3h |
+| T4 🛠️ Manutenção | doctor/update/logs/backup/security + custos (-60%) + upgrade strategy | 4 | ~3h |
+| T5 🚀 Deployment | 7 backends, AWS Bedrock AgentCore, observabilidade OTel, CI/CD GitHub Actions | 4 | ~4h |
+| T6 🧩 Extensibilidade | Skills + MCP + Tool Gateway + padrões avançados + MCP server próprio | 4 | ~4h |
 
 ## Como rodar localmente
 
 ```bash
-git clone https://github.com/linnoff88-dev/hermesagent.git
+git clone https://github.com/linnoff88-dev/arckhe-hermesagent.git
 cd hermesagent
 python3 -m http.server 8000
 # abra http://localhost:8000
 ```
 
-Site estêÂ¡tico puro (HTML + Tailwind via CDN). Sem build step.
+Site estático puro (HTML + Tailwind via CDN). Sem build step.
 
 ## Sobre o material
 
-Material educacional independente. Hermes Agent êÂ© projeto open source (MIT) da Nous Research. ReferêÂªncias:
+Material educacional independente. Hermes Agent é projeto open source (MIT) da Nous Research. Referências:
 
-- RepositêÂ³rio: https://github.com/NousResearch/hermes-agent
+- Repositório: https://github.com/NousResearch/hermes-agent
 - Docs oficiais: https://hermes-agent.nousresearch.com/docs/
 - AWS Sample: https://github.com/aws-samples/sample-host-hermesagent-on-amazon-bedrock-agentcore
 - Discord: https://discord.gg/NousResearch
 
-## LicenêÂ§a
+## Licença
 
-CC BY-SA 4.0 ê¢â¬â use, adapte, compartilhe com atribuiêÂ§êÂ£o.
-
----
-
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+CC BY-SA 4.0 — use, adapte, compartilhe com atribuição.
