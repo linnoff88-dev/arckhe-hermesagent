@@ -1,652 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trilha 5 — Implementaçêo e Deployment | Hermes Agent</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    html:not(.dark) .text-teal-400 { color: #0d9488; }
-    html:not(.dark) .bg-teal-500\/20 { background-color: rgba(13,148,136,0.12); }
-    html:not(.dark) .bg-teal-500\/10 { background-color: rgba(13,148,136,0.08); }
-    html:not(.dark) .border-teal-500\/30 { border-color: rgba(13,148,136,0.25); }
-    html:not(.dark) .hover\:bg-teal-500\/30:hover { background-color: rgba(13,148,136,0.18); }
-    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
-    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13,148,136,0.08); }
-
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .hover\:text-amber-400:hover { color: #6C67BD; }
-    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217,119,6,0.08); }
-    html:not(.dark) .hover\:text-rose-400:hover { color: #9f1239; }
-    html:not(.dark) .hover\:bg-rose-500\/10:hover { background-color: rgba(225,29,72,0.08); }
-
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
-    html:not(.dark) .text-red-400 { color: #dc2626; }
-    html:not(.dark) .bg-red-900\/20 { background-color: rgba(220,38,38,0.08); }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(220,38,38,0.25); }
-    html:not(.dark) .text-emerald-400 { color: #059669; }
-    html:not(.dark) .bg-emerald-900\/20 { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(5,150,105,0.25); }
-
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.20); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex justify-between items-center h-14">
-      <div class="flex items-center space-x-4">
-        <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300">
-          <span class="text-2xl">🪽</span>
-          <span class="font-bold text-lg hidden sm:inline">Hermes Agent</span>
-        </a>
-        <span class="text-neutral-600">|</span>
-        <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">ARCKHÉ AI</a>
-      </div>
-      <div class="flex items-center space-x-1 sm:space-x-2">
-        <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-        <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Arquitetura</span></a>
-        <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Instalaçêo</span></a>
-        <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Manutençêo</span></a>
-        <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Deploy</span></a>
-        <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Extensêo</span></a>
-        <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
-          <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-          <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
-        </button>
-      </div>
-    </div>
-  </div>
-</nav>
-
-<header class="bg-gradient-to-br from-teal-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <span class="inline-block px-3 py-1 bg-teal-500/20 text-teal-400 text-xs font-semibold rounded-full mb-4">TRILHA 5</span>
-    <h1 class="text-3xl sm:text-4xl font-bold mb-4">🚀 Implementaçêo e Deployment</h1>
-    <p class="text-lg text-neutral-400 max-w-3xl">Coloque o Hermes Agent em produçêo. Compare 7 backends de execuçêo (local, Docker, SSH, Singularity, Modal, Daytona, Vercel Sandbox) e mergulhe no sample oficial da AWS no Bedrock AgentCore com Firecracker microVMs.</p>
-    <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-      <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">4</div><div class="text-xs text-neutral-400">Módulos</div></div>
-      <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">24</div><div class="text-xs text-neutral-400">Tópicos</div></div>
-      <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">~4h</div><div class="text-xs text-neutral-400">Duraçêo</div></div>
-      <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Avançado</div><div class="text-xs text-neutral-400">Nível</div></div>
-    </div>
-  </div>
-</header>
-
-<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-  <section class="mb-12">
-    <h2 class="text-2xl font-bold mb-6">Mapa da trilha</h2>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      <a href="#modulo-5-1" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-teal-500/30 p-5 transition-all">
-        <div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold text-sm">5.1</span><span class="text-xs text-neutral-500">~60 min</span></div>
-        <h3 class="font-semibold mb-1 group-hover:text-teal-400 transition-colors">🐳 Backends de execuçêo</h3>
-        <p class="text-xs text-neutral-400">7 sandboxes: do laptop ao serverless</p>
-      </a>
-      <a href="#modulo-5-2" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-teal-500/30 p-5 transition-all">
-        <div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold text-sm">5.2</span><span class="text-xs text-neutral-500">~60 min</span></div>
-        <h3 class="font-semibold mb-1 group-hover:text-teal-400 transition-colors">☁️ AWS Bedrock AgentCore</h3>
-        <p class="text-xs text-neutral-400">Sample oficial, Firecracker, CDK</p>
-      </a>
-      <a href="#modulo-5-3" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-teal-500/30 p-5 transition-all">
-        <div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold text-sm">5.3</span><span class="text-xs text-neutral-500">~55 min</span></div>
-        <h3 class="font-semibold mb-1 group-hover:text-teal-400 transition-colors">📡 Observabilidade em produçêo</h3>
-        <p class="text-xs text-neutral-400">OTel, Grafana, SLOs, alertas</p>
-      </a>
-      <a href="#modulo-5-4" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-teal-500/30 p-5 transition-all">
-        <div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold text-sm">5.4</span><span class="text-xs text-neutral-500">~55 min</span></div>
-        <h3 class="font-semibold mb-1 group-hover:text-teal-400 transition-colors">🔁 CI/CD para Hermes Agent</h3>
-        <p class="text-xs text-neutral-400">GitHub Actions, canary, rollback</p>
-      </a>
-    </div>
-  </section>
-
-  <h2 class="text-2xl font-bold mb-6">Conteúdo detalhado</h2>
-
-  <!-- Módulo 5.1 -->
-  <div id="modulo-5-1" class="bg-dark-800 rounded-xl border border-dark-600 mb-6">
-    <div class="p-6 border-b border-dark-600">
-      <div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold">5.1</span><span class="text-xs text-neutral-500">~60 min</span></div>
-      <h3 class="text-2xl font-bold mb-2">🐳 Backends de execuçêo</h3>
-      <p class="text-neutral-400 text-sm">Os 7 backends suportados pelo Hermes, quando usar cada um e como configurar.</p>
-    </div>
-    <div class="divide-y divide-dark-600">
-
-      <div class="topic-item">
-        <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-          <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-          <span class="text-lg">💻</span>
-          <div><span class="font-medium">Local</span><span class="text-neutral-500 text-sm ml-2">- Mais simples, sem isolamento</span></div>
-        </button>
-        <div class="topic-explanation px-6 pb-4">
-          <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Backend padrêo que executa código Python e shell diretamente no host onde o Hermes roda — sem container, VM ou rede separada.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o backend de partida para desenvolvimento e debug. Latência zero, acesso direto a arquivos locais e GPUs.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm"><code>--backend local</code>, isolamento zero, risco de side-effects, ideal para protótipos e CI local.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="topic-item">
-        <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-          <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-          <span class="text-lg">🐳</span>
-          <div><span class="font-medium">Docker</span><span class="text-neutral-500 text-sm ml-2">- Isolamento e portabilidade</span></div>
-        </button>
-        <div class="topic-explanation px-6 pb-4">
-          <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Cada execuçêo de código vai para um container Docker dedicado, com FS, rede e processos isolados.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o backend recomendado para produçêo self-hosted: reproduzível, descartável e bloqueia escapes triviais.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Dockerfile do sandbox, volumes, <code>--network none</code>, limites de CPU/MEM, lifecycle do container por sessêo.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="topic-item">
-        <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-          <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-          <span class="text-lg">🔑</span>
-          <div><span class="font-medium">SSH</span><span class="text-neutral-500 text-sm ml-2">- Servidor remoto sem container</span></div>
-        </button>
-        <div class="topic-explanation px-6 pb-4">
-          <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Envia comandos via SSH para uma máquina remota — bare-metal, EC2, droplet ou nó HPC.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Útil quando o agente roda em um laptop mas precisa executar em servidor com GPU, ou em ambientes corporativos sem Docker.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Chave SSH, usuário dedicado, <code>~/.ssh/config</code>, jump hosts, persistência via tmux/screen.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="topic-item">
-        <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-          <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-          <span class="text-lg">⚡</span>
-          <div><span class="font-medium">Modal</span><span class="text-neutral-500 text-sm ml-2">- Serverless GPU on-demand</span></div>
-        </button>
-        <div class="topic-explanation px-6 pb-4">
-          <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Backend que despacha código para a plataforma Modal — sandboxes serverless com GPUs sob demanda.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Quando o agente precisa de A100/H100 sem manter cluster próprio. Cold-start ~2s, billing por segundo.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm"><code>MODAL_TOKEN_ID</code>, imagens versionadas, snapshots, quotas, billing por segundo de GPU.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="topic-item">
-        <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-          <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-          <span class="text-lg">🟪</span>
-          <div><span class="font-medium">Vercel Sandbox</span><span class="text-neutral-500 text-sm ml-2">- Edge functions efêmeras</span></div>
-        </button>
-        <div class="topic-explanation px-6 pb-4">
-          <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Backend que usa o Vercel Sandbox para executar código em microVMs efêmeras na edge.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Ideal para chatbots web — startup ~300ms, cobra só pelo tempo ativo, sem infra para manter.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm"><code>VERCEL_TOKEN</code>, runtime Node/Python, timeout 5min, sem persistência entre invocações.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="topic-item">
-        <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-          <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-          <span class="text-lg">🛰️</span>
-          <div><span class="font-medium">Singularity / Daytona</span><span class="text-neutral-500 text-sm ml-2">- HPC e dev environments</span></div>
-        </button>
-        <div class="topic-explanation px-6 pb-4">
-          <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Singularity (Apptainer) roda em clusters HPC sem root; Daytona orquestra workspaces de dev reproduzíveis.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Singularity destrava clusters universitários/SLURM; Daytona dá ao agente um workspace versionado por tarefa.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">SIF images, integraçêo com SLURM, workspaces Daytona, devcontainer.json, snapshots.</p></div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-    <div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-      <button onclick="openModal('modal-5-1')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button>
-      <a href="modulo-5-1.html" class="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition-colors">Ver Completo</a>
-    </div>
-  </div>
-
-  <!-- Módulo 5.2 -->
-  <div id="modulo-5-2" class="bg-dark-800 rounded-xl border border-dark-600 mb-6">
-    <div class="p-6 border-b border-dark-600">
-      <div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold">5.2</span><span class="text-xs text-neutral-500">~60 min</span></div>
-      <h3 class="text-2xl font-bold mb-2">☁️ AWS Bedrock AgentCore (sample oficial)</h3>
-      <p class="text-neutral-400 text-sm">Sample oficial AWS, CDK em 4 fases, Firecracker microVMs, Lambda router multi-canal.</p>
-    </div>
-    <div class="divide-y divide-dark-600">
-
-      <div class="topic-item">
-        <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-          <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-          <span class="text-lg">🏛️</span>
-          <div><span class="font-medium">Arquitetura AWS</span><span class="text-neutral-500 text-sm ml-2">- API Gateway → Router → AgentCore</span></div>
-        </button>
-        <div class="topic-explanation px-6 pb-4">
-          <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">O sample expõe um único API Gateway que recebe webhooks de Telegram/Slack/Discord/Feishu, encaminha para um Lambda router e invoca o AgentCore Runtime que hospeda o <code>main.py</code> do Hermes.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É a referência canônica para colocar Hermes em produçêo AWS com TLS, IAM e observabilidade nativas.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">API Gateway HTTP API, Lambda router, AgentCore Runtime, CloudWatch logs unificados.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="topic-item">
-        <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-          <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-          <span class="text-lg">🔥</span>
-          <div><span class="font-medium">Firecracker microVMs</span><span class="text-neutral-500 text-sm ml-2">- 1 VM por sessêo</span></div>
-        </button>
-        <div class="topic-explanation px-6 pb-4">
-          <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">O AgentCore Runtime instancia uma microVM Firecracker dedicada por sessêo de usuário, isolamento de hypervisor com cold-start em ~125ms.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o que torna o sample seguro para multi-tenant — código gerado pelo modelo nunca toca a VM de outro user.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">jailer Firecracker, session ID, snapshot/restore, billing por minuto-VM ativo.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="topic-item">
-        <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-          <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-          <span class="text-lg">📦</span>
-          <div><span class="font-medium">CDK em 4 fases</span><span class="text-neutral-500 text-sm ml-2">- Como o sample organiza</span></div>
-        </button>
-        <div class="topic-explanation px-6 pb-4">
-          <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">O sample divide a infra em 4 stacks CDK: <code>NetworkStack</code>, <code>IamStack</code>, <code>AgentCoreStack</code>, <code>IntegrationsStack</code>.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Stacks separados permitem destruir só as integrações sem refazer VPC ou IAM — economia de tempo em iterações.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm"><code>cdk deploy --all</code>, ordem de dependências, outputs cross-stack, <code>cdk.context.json</code>.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="topic-item">
-        <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-          <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-          <span class="text-lg">💾</span>
-          <div><span class="font-medium">Estado em S3</span><span class="text-neutral-500 text-sm ml-2">- Persistência entre invocações</span></div>
-        </button>
-        <div class="topic-explanation px-6 pb-4">
-          <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Como microVMs sêo efêmeras, o sample persiste histórico de conversa, memórias e arquivos em um bucket S3 particionado por <code>user_id/session_id</code>.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o padrêo que permite agentes "lembrarem" entre mensagens sem manter VM viva — economia de 90% vs sempre-ligado.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">S3 prefix por sessêo, lifecycle policies, KMS encryption, point-in-time recovery.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="topic-item">
-        <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-          <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-          <span class="text-lg">🚪</span>
-          <div><span class="font-medium">Lambda Router</span><span class="text-neutral-500 text-sm ml-2">- Multi-canal serverless</span></div>
-        </button>
-        <div class="topic-explanation px-6 pb-4">
-          <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Uma Lambda única recebe payloads de Telegram, Slack, Discord e Feishu, normaliza para um schema interno e invoca o AgentCore.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Centraliza autenticaçêo de webhooks, rate limiting e logging — adicionar canal novo = só implementar o adapter.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Webhook signature verification, idempotency, async invoke, dead-letter queue.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="topic-item">
-        <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-          <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-          <span class="text-lg">💰</span>
-          <div><span class="font-medium">Custos AWS</span><span class="text-neutral-500 text-sm ml-2">- Estimativa real para 1k usuários/mês</span></div>
-        </button>
-        <div class="topic-explanation px-6 pb-4">
-          <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Soma de Lambda invocations + AgentCore minutos-VM + S3 storage + API Gateway requests + CloudWatch logs.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Saber a curva real evita surpresa no fim do mês — AgentCore minutes é o item que mais escala com uso.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">AWS Cost Explorer, budgets+alerts, tags por canal, escolha de regiêo (us-east-1 mais barato).</p></div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-    <div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-      <button onclick="openModal('modal-5-2')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button>
-      <a href="modulo-5-2.html" class="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition-colors">Ver Completo</a>
-    </div>
-  </div>
-
-  <!-- Módulo 5.3 -->
-  <div id="modulo-5-3" class="bg-dark-800 rounded-xl border border-dark-600 mb-6">
-    <div class="p-6 border-b border-dark-600">
-      <div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold">5.3</span><span class="text-xs text-neutral-500">~55 min</span></div>
-      <h3 class="text-2xl font-bold mb-2">📡 Observabilidade em produçêo</h3>
-      <p class="text-neutral-400 text-sm">OpenTelemetry, Grafana, logs estruturados, SLOs, alertas PagerDuty/ntfy. Sem isso, prod é caixa-preta.</p>
-    </div>
-    <div class="divide-y divide-dark-600">
-
-      <div class="topic-item">
-        <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-          <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-          <span class="text-lg">📊</span>
-          <div><span class="font-medium">Os 3 pilares</span><span class="text-neutral-500 text-sm ml-2">- Logs, métricas, traces</span></div>
-        </button>
-        <div class="topic-explanation px-6 pb-4">
-          <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Os três sinais que compõem observabilidade moderna: eventos discretos (logs), séries temporais agregadas (métricas) e timeline multi-serviço (traces).</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Cada turno do Hermes envolve LLM call + tool + sandbox; só os 3 juntos respondem "o que aconteceu, com que frequência, e onde está o gargalo".</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">RED (Rate/Errors/Duration), USE (Utilization/Saturation/Errors), correlation via trace_id.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="topic-item">
-        <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-          <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-          <span class="text-lg">🔭</span>
-          <div><span class="font-medium">OpenTelemetry</span><span class="text-neutral-500 text-sm ml-2">- Instrumentaçêo no Hermes</span></div>
-        </button>
-        <div class="topic-explanation px-6 pb-4">
-          <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Padrêo CNCF (SDK + collector) para emitir telemetria. Instrumenta uma vez, troca o backend sem mudar código.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É a maneira vendor-neutral de instrumentar o Hermes — Tempo, Jaeger, Datadog, Honeycomb falam OTLP.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">TracerProvider, BatchSpanProcessor, OTLP gRPC, auto-instrumentaçêo de httpx/openai.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="topic-item">
-        <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-          <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-          <span class="text-lg">📈</span>
-          <div><span class="font-medium">Grafana dashboards</span><span class="text-neutral-500 text-sm ml-2">- Templates prontos para Hermes</span></div>
-        </button>
-        <div class="topic-explanation px-6 pb-4">
-          <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Frontend único com 3 datasources (Prometheus, Loki, Tempo) e dashboards de Overview, Per-User e Cost.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Dashboards prontos reduzem MTTR — quem olha 3 painéis bem desenhados resolve mais rápido que quem grep'a log.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">PromQL para RED, heatmaps, drill-down para Tempo, templates do grafana.com (ID 20100).</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="topic-item">
-        <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-          <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-          <span class="text-lg">🎯</span>
-          <div><span class="font-medium">SLOs práticos</span><span class="text-neutral-500 text-sm ml-2">- Latência P95, error rate, custo</span></div>
-        </button>
-        <div class="topic-explanation px-6 pb-4">
-          <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Promessa numérica (P95 &lt; 3s, error &lt; 1%, custo/req &lt; $0.02) em janelas rolling com error budget definido.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Sem SLO, alertas viram ruído; com SLO, alertas atacam só quando o budget queima rápido.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">SLI vs SLO, error budget, burn rate multi-window, Sloth/Pyrra para geraçêo de regras.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="topic-item">
-        <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-          <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-          <span class="text-lg">🚨</span>
-          <div><span class="font-medium">Alerting</span><span class="text-neutral-500 text-sm ml-2">- PagerDuty, ntfy, Discord webhook</span></div>
-        </button>
-        <div class="topic-explanation px-6 pb-4">
-          <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Roteamento por severidade (page vs ticket) via Alertmanager para ntfy, Discord webhook ou PagerDuty.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Alerta sem açêo é ruído; cada alerta precisa de severidade clara, runbook e owner.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">burn-rate alerts, repeat_interval, runbook annotation, cardinality bomb (NUNCA user_id em label).</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="topic-item">
-        <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-          <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-          <span class="text-lg">🔍</span>
-          <div><span class="font-medium">Distributed tracing</span><span class="text-neutral-500 text-sm ml-2">- Seguir request multi-hop</span></div>
-        </button>
-        <div class="topic-explanation px-6 pb-4">
-          <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Árvore com timing exato de cada span: webhook → router → 3 LLM calls → sandbox → tool → S3.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Reduz MTTR de horas para minutos: heatmap mostra a tool culpada, trace confirma a root cause em segundos.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">trace_id propagaçêo, log↔trace correlation, Grafana Tempo, span attributes.</p></div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-    <div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-      <button onclick="openModal('modal-5-3')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button>
-      <a href="modulo-5-3.html" class="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition-colors">Ver Completo</a>
-    </div>
-  </div>
-
-  <!-- Módulo 5.4 -->
-  <div id="modulo-5-4" class="bg-dark-800 rounded-xl border border-dark-600 mb-6">
-    <div class="p-6 border-b border-dark-600">
-      <div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold">5.4</span><span class="text-xs text-neutral-500">~55 min</span></div>
-      <h3 class="text-2xl font-bold mb-2">🔁 CI/CD para Hermes Agent</h3>
-      <p class="text-neutral-400 text-sm">GitHub Actions buildando + testando skills + deploy automático no AWS/Docker/Modal. Profissionaliza o ciclo de release.</p>
-    </div>
-    <div class="divide-y divide-dark-600">
-
-      <div class="topic-item">
-        <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-          <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-          <span class="text-lg">🏗️</span>
-          <div><span class="font-medium">Pipeline anatomy</span><span class="text-neutral-500 text-sm ml-2">- Build, test, security, deploy</span></div>
-        </button>
-        <div class="topic-explanation px-6 pb-4">
-          <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">7 estágios canônicos: lint, unit, eval, security, build, deploy staging, deploy prod com canary.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Cada estágio é um quality gate; ordenaçêo correta faz pipeline falhar rápido e barato.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Fail fast, artefato imutável, deploy declarativo, concurrency groups.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="topic-item">
-        <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-          <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-          <span class="text-lg">✅</span>
-          <div><span class="font-medium">Testes de skill</span><span class="text-neutral-500 text-sm ml-2">- Eval framework, regressêo semântica</span></div>
-        </button>
-        <div class="topic-explanation px-6 pb-4">
-          <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Suite de avaliaçêo (promptfoo/Inspect) que roda casos representativos medindo fidelidade, safety e latência.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Teste unit nêo pega regressêo de prompt; eval bloqueia PR que degrada qualidade semântica.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Pass rate, regression delta, cost per eval, llm-rubric assertions.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="topic-item">
-        <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-          <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-          <span class="text-lg">🔒</span>
-          <div><span class="font-medium">Security gates</span><span class="text-neutral-500 text-sm ml-2">- pip-audit, secrets scan, SAST</span></div>
-        </button>
-        <div class="topic-explanation px-6 pb-4">
-          <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">3 scans obrigatórios em todo PR: dependências (pip-audit), secrets (gitleaks), SAST (bandit/Semgrep).</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Rápidos e baratos; o custo de nêo ter é uma chave AWS no histórico do git.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">SARIF upload, ::add-mask::, OIDC para credenciais, scan no PR e no main.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="topic-item">
-        <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-          <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-          <span class="text-lg">🐳</span>
-          <div><span class="font-medium">Build &amp; push</span><span class="text-neutral-500 text-sm ml-2">- Docker multi-arch, registry</span></div>
-        </button>
-        <div class="topic-explanation px-6 pb-4">
-          <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Dockerfile multi-stage (builder + runtime slim) + buildx multi-arch (amd64+arm64) + push ECR/GHCR.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Imagem menor = cold start mais rápido; arm64 destrava Graviton (~20% mais barato).</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">buildx QEMU, cache-from/to gha, provenance + SBOM, healthcheck no Dockerfile.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="topic-item">
-        <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-          <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-          <span class="text-lg">🚀</span>
-          <div><span class="font-medium">Deploy strategies</span><span class="text-neutral-500 text-sm ml-2">- Blue/green, canary, rolling</span></div>
-        </button>
-        <div class="topic-explanation px-6 pb-4">
-          <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Canary (5% → 25% → 100%) com SLO watch entre etapas é o default sensato; B/G é overkill para stateless.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Reduz blast radius — quando algo dá errado, só 5% dos usuários veem.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">ECSCanary10Percent5Minutes, feature flags, healthcheck profundo, janela diurna.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="topic-item">
-        <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-          <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-          <span class="text-lg">🔙</span>
-          <div><span class="font-medium">Rollback automático</span><span class="text-neutral-500 text-sm ml-2">- Health check failed → revert</span></div>
-        </button>
-        <div class="topic-explanation px-6 pb-4">
-          <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">CodeDeploy/Argo/Spinnaker faz auto-revert quando alarm CloudWatch dispara (error, latência, sandbox fail).</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Reverter em &lt;2 min &gt; diagnosticar em &gt;30 min. Treine como game day mensal.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">--auto-rollback-configuration, alarms compostos, deployment group, post-deploy SLO watch.</p></div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-    <div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-      <button onclick="openModal('modal-5-4')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button>
-      <a href="modulo-5-4.html" class="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition-colors">Ver Completo</a>
-    </div>
-  </div>
-
-</main>
-
-<div id="modal-5-1" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()">
-  <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600">
-    <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0">
-      <div class="flex items-center space-x-3"><span class="text-teal-400 font-bold">5.1</span><span class="font-semibold">Backends de execuçêo</span></div>
-      <button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button>
-    </div>
-    <iframe src="modulo-5-1.html" class="flex-1 w-full rounded-b-xl"></iframe>
-  </div>
-</div>
-
-<div id="modal-5-2" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()">
-  <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600">
-    <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0">
-      <div class="flex items-center space-x-3"><span class="text-teal-400 font-bold">5.2</span><span class="font-semibold">AWS Bedrock AgentCore</span></div>
-      <button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button>
-    </div>
-    <iframe src="modulo-5-2.html" class="flex-1 w-full rounded-b-xl"></iframe>
-  </div>
-</div>
-
-<div id="modal-5-3" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()">
-  <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600">
-    <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0">
-      <div class="flex items-center space-x-3"><span class="text-teal-400 font-bold">5.3</span><span class="font-semibold">Observabilidade em produçêo</span></div>
-      <button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button>
-    </div>
-    <iframe src="modulo-5-3.html" class="flex-1 w-full rounded-b-xl"></iframe>
-  </div>
-</div>
-
-<div id="modal-5-4" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()">
-  <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600">
-    <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0">
-      <div class="flex items-center space-x-3"><span class="text-teal-400 font-bold">5.4</span><span class="font-semibold">CI/CD para Hermes Agent</span></div>
-      <button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button>
-    </div>
-    <iframe src="modulo-5-4.html" class="flex-1 w-full rounded-b-xl"></iframe>
-  </div>
-</div>
-
-<footer class="border-t border-dark-600 py-8 mt-16">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-    <p>Hermes Agent · Curso Completo · ARCKHÉ AI · 2026</p>
-  </div>
-</footer>
-
-<script>
-  function toggleTopic(button) {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Trilha 5 — Implementação e Deployment | Hermes Agent</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}.topic-explanation{display:none}.topic-explanation.active{display:block}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-teal-400{color:#0d9488}html:not(.dark) .bg-teal-500\/20{background-color:rgba(13,148,136,.12)}html:not(.dark) .bg-teal-500\/10{background-color:rgba(13,148,136,.08)}html:not(.dark) .border-teal-500\/30{border-color:rgba(13,148,136,.25)}html:not(.dark) .hover\:bg-teal-500\/30:hover{background-color:rgba(13,148,136,.18)}html:not(.dark) .hover\:text-teal-400:hover{color:#0d9488}html:not(.dark) .hover\:bg-teal-500\/10:hover{background-color:rgba(13,148,136,.08)}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(5,150,105,.08)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .hover\:text-amber-400:hover{color:#6c67bd}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.08)}html:not(.dark) .hover\:text-rose-400:hover{color:#9f1239}html:not(.dark) .hover\:bg-rose-500\/10:hover{background-color:rgba(225,29,72,.08)}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .bg-blue-900\/20{background-color:rgba(37,99,235,.08)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .text-red-400{color:#dc2626}html:not(.dark) .bg-red-900\/20{background-color:rgba(220,38,38,.08)}html:not(.dark) .border-red-500\/30{border-color:rgba(220,38,38,.25)}html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) .bg-emerald-900\/20{background-color:rgba(5,150,105,.08)}html:not(.dark) .border-emerald-500\/30{border-color:rgba(5,150,105,.25)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,.25)}html:not(.dark) .border-primary\/30{border-color:rgba(161,98,7,.2)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300"> <span class="text-2xl">🪽</span> <span class="font-bold text-lg hidden sm:inline">Hermes Agent</span> </a> <span class="text-neutral-600">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a> <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Arquitetura</span></a> <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Instalação</span></a> <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Manutenção</span></a> <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Deploy</span></a> <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Extensão</span></a> <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <header class="bg-gradient-to-br from-teal-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-teal-500/20 text-teal-400 text-xs font-semibold rounded-full mb-4">TRILHA 5</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🚀 Implementação e Deployment</h1> <p class="text-lg text-neutral-400 max-w-3xl">Coloque o Hermes Agent em produção. Compare 7 backends de execução (local, Docker, SSH, Singularity, Modal, Daytona, Vercel Sandbox) e mergulhe no sample oficial da AWS no Bedrock AgentCore com Firecracker microVMs.</p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">4</div><div class="text-xs text-neutral-400">Módulos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">24</div><div class="text-xs text-neutral-400">Tópicos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">~4h</div><div class="text-xs text-neutral-400">Duração</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Avançado</div><div class="text-xs text-neutral-400">Nível</div></div> </div> </div> </header> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section class="mb-12"> <h2 class="text-2xl font-bold mb-6">Mapa da trilha</h2> <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"> <a href="#modulo-5-1" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-teal-500/30 p-5 transition-all"> <div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold text-sm">5.1</span><span class="text-xs text-neutral-500">~60 min</span></div> <h3 class="font-semibold mb-1 group-hover:text-teal-400 transition-colors">🐳 Backends de execução</h3> <p class="text-xs text-neutral-400">7 sandboxes: do laptop ao serverless</p> </a> <a href="#modulo-5-2" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-teal-500/30 p-5 transition-all"> <div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold text-sm">5.2</span><span class="text-xs text-neutral-500">~60 min</span></div> <h3 class="font-semibold mb-1 group-hover:text-teal-400 transition-colors">☁️ AWS Bedrock AgentCore</h3> <p class="text-xs text-neutral-400">Sample oficial, Firecracker, CDK</p> </a> <a href="#modulo-5-3" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-teal-500/30 p-5 transition-all"> <div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold text-sm">5.3</span><span class="text-xs text-neutral-500">~55 min</span></div> <h3 class="font-semibold mb-1 group-hover:text-teal-400 transition-colors">📡 Observabilidade em produção</h3> <p class="text-xs text-neutral-400">OTel, Grafana, SLOs, alertas</p> </a> <a href="#modulo-5-4" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-teal-500/30 p-5 transition-all"> <div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold text-sm">5.4</span><span class="text-xs text-neutral-500">~55 min</span></div> <h3 class="font-semibold mb-1 group-hover:text-teal-400 transition-colors">🔁 CI/CD para Hermes Agent</h3> <p class="text-xs text-neutral-400">GitHub Actions, canary, rollback</p> </a> </div> </section> <h2 class="text-2xl font-bold mb-6">Conteúdo detalhado</h2> <div id="modulo-5-1" class="bg-dark-800 rounded-xl border border-dark-600 mb-6"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold">5.1</span><span class="text-xs text-neutral-500">~60 min</span></div> <h3 class="text-2xl font-bold mb-2">🐳 Backends de execução</h3> <p class="text-neutral-400 text-sm">Os 7 backends suportados pelo Hermes, quando usar cada um e como configurar.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">💻</span> <div><span class="font-medium">Local</span><span class="text-neutral-500 text-sm ml-2">- Mais simples, sem isolamento</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Backend padrão que executa código Python e shell diretamente no host onde o Hermes roda — sem container, VM ou rede separada.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o backend de partida para desenvolvimento e debug. Latência zero, acesso direto a arquivos locais e GPUs.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm"><code>--backend local</code>, isolamento zero, risco de side-effects, ideal para protótipos e CI local.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">🐳</span> <div><span class="font-medium">Docker</span><span class="text-neutral-500 text-sm ml-2">- Isolamento e portabilidade</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Cada execução de código vai para um container Docker dedicado, com FS, rede e processos isolados.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o backend recomendado para produção self-hosted: reproduzível, descartável e bloqueia escapes triviais.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Dockerfile do sandbox, volumes, <code>--network none</code>, limites de CPU/MEM, lifecycle do container por sessão.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">🔑</span> <div><span class="font-medium">SSH</span><span class="text-neutral-500 text-sm ml-2">- Servidor remoto sem container</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Envia comandos via SSH para uma máquina remota — bare-metal, EC2, droplet ou nó HPC.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Útil quando o agente roda em um laptop mas precisa executar em servidor com GPU, ou em ambientes corporativos sem Docker.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Chave SSH, usuário dedicado, <code>~/.ssh/config</code>, jump hosts, persistência via tmux/screen.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">⚡</span> <div><span class="font-medium">Modal</span><span class="text-neutral-500 text-sm ml-2">- Serverless GPU on-demand</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Backend que despacha código para a plataforma Modal — sandboxes serverless com GPUs sob demanda.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Quando o agente precisa de A100/H100 sem manter cluster próprio. Cold-start ~2s, billing por segundo.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm"><code>MODAL_TOKEN_ID</code>, imagens versionadas, snapshots, quotas, billing por segundo de GPU.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">🟪</span> <div><span class="font-medium">Vercel Sandbox</span><span class="text-neutral-500 text-sm ml-2">- Edge functions efêmeras</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Backend que usa o Vercel Sandbox para executar código em microVMs efêmeras na edge.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Ideal para chatbots web — startup ~300ms, cobra só pelo tempo ativo, sem infra para manter.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm"><code>VERCEL_TOKEN</code>, runtime Node/Python, timeout 5min, sem persistência entre invocações.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">🛰️</span> <div><span class="font-medium">Singularity / Daytona</span><span class="text-neutral-500 text-sm ml-2">- HPC e dev environments</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Singularity (Apptainer) roda em clusters HPC sem root; Daytona orquestra workspaces de dev reproduzíveis.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Singularity destrava clusters universitários/SLURM; Daytona dá ao agente um workspace versionado por tarefa.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">SIF images, integração com SLURM, workspaces Daytona, devcontainer.json, snapshots.</p></div> </div> </div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button onclick="openModal('modal-5-1')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button> <a href="modulo-5-1.html" class="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition-colors">Ver Completo</a> </div> </div> <div id="modulo-5-2" class="bg-dark-800 rounded-xl border border-dark-600 mb-6"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold">5.2</span><span class="text-xs text-neutral-500">~60 min</span></div> <h3 class="text-2xl font-bold mb-2">☁️ AWS Bedrock AgentCore (sample oficial)</h3> <p class="text-neutral-400 text-sm">Sample oficial AWS, CDK em 4 fases, Firecracker microVMs, Lambda router multi-canal.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">🏛️</span> <div><span class="font-medium">Arquitetura AWS</span><span class="text-neutral-500 text-sm ml-2">- API Gateway → Router → AgentCore</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">O sample expõe um único API Gateway que recebe webhooks de Telegram/Slack/Discord/Feishu, encaminha para um Lambda router e invoca o AgentCore Runtime que hospeda o <code>main.py</code> do Hermes.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É a referência canônica para colocar Hermes em produção AWS com TLS, IAM e observabilidade nativas.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">API Gateway HTTP API, Lambda router, AgentCore Runtime, CloudWatch logs unificados.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">🔥</span> <div><span class="font-medium">Firecracker microVMs</span><span class="text-neutral-500 text-sm ml-2">- 1 VM por sessão</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">O AgentCore Runtime instancia uma microVM Firecracker dedicada por sessão de usuário, isolamento de hypervisor com cold-start em ~125ms.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o que torna o sample seguro para multi-tenant — código gerado pelo modelo nunca toca a VM de outro user.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">jailer Firecracker, session ID, snapshot/restore, billing por minuto-VM ativo.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">📦</span> <div><span class="font-medium">CDK em 4 fases</span><span class="text-neutral-500 text-sm ml-2">- Como o sample organiza</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">O sample divide a infra em 4 stacks CDK: <code>NetworkStack</code>, <code>IamStack</code>, <code>AgentCoreStack</code>, <code>IntegrationsStack</code>.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Stacks separados permitem destruir só as integrações sem refazer VPC ou IAM — economia de tempo em iterações.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm"><code>cdk deploy --all</code>, ordem de dependências, outputs cross-stack, <code>cdk.context.json</code>.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">💾</span> <div><span class="font-medium">Estado em S3</span><span class="text-neutral-500 text-sm ml-2">- Persistência entre invocações</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Como microVMs são efêmeras, o sample persiste histórico de conversa, memórias e arquivos em um bucket S3 particionado por <code>user_id/session_id</code>.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o padrão que permite agentes "lembrarem" entre mensagens sem manter VM viva — economia de 90% vs sempre-ligado.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">S3 prefix por sessão, lifecycle policies, KMS encryption, point-in-time recovery.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">🚪</span> <div><span class="font-medium">Lambda Router</span><span class="text-neutral-500 text-sm ml-2">- Multi-canal serverless</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Uma Lambda única recebe payloads de Telegram, Slack, Discord e Feishu, normaliza para um schema interno e invoca o AgentCore.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Centraliza autenticação de webhooks, rate limiting e logging — adicionar canal novo = só implementar o adapter.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Webhook signature verification, idempotency, async invoke, dead-letter queue.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">💰</span> <div><span class="font-medium">Custos AWS</span><span class="text-neutral-500 text-sm ml-2">- Estimativa real para 1k usuários/mês</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Soma de Lambda invocations + AgentCore minutos-VM + S3 storage + API Gateway requests + CloudWatch logs.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Saber a curva real evita surpresa no fim do mês — AgentCore minutes é o item que mais escala com uso.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">AWS Cost Explorer, budgets+alerts, tags por canal, escolha de região (us-east-1 mais barato).</p></div> </div> </div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button onclick="openModal('modal-5-2')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button> <a href="modulo-5-2.html" class="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition-colors">Ver Completo</a> </div> </div> <div id="modulo-5-3" class="bg-dark-800 rounded-xl border border-dark-600 mb-6"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold">5.3</span><span class="text-xs text-neutral-500">~55 min</span></div> <h3 class="text-2xl font-bold mb-2">📡 Observabilidade em produção</h3> <p class="text-neutral-400 text-sm">OpenTelemetry, Grafana, logs estruturados, SLOs, alertas PagerDuty/ntfy. Sem isso, prod é caixa-preta.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">📊</span> <div><span class="font-medium">Os 3 pilares</span><span class="text-neutral-500 text-sm ml-2">- Logs, métricas, traces</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Os três sinais que compõem observabilidade moderna: eventos discretos (logs), séries temporais agregadas (métricas) e timeline multi-serviço (traces).</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Cada turno do Hermes envolve LLM call + tool + sandbox; só os 3 juntos respondem "o que aconteceu, com que frequência, e onde está o gargalo".</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">RED (Rate/Errors/Duration), USE (Utilization/Saturation/Errors), correlation via trace_id.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">🔭</span> <div><span class="font-medium">OpenTelemetry</span><span class="text-neutral-500 text-sm ml-2">- Instrumentação no Hermes</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Padrão CNCF (SDK + collector) para emitir telemetria. Instrumenta uma vez, troca o backend sem mudar código.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É a maneira vendor-neutral de instrumentar o Hermes — Tempo, Jaeger, Datadog, Honeycomb falam OTLP.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">TracerProvider, BatchSpanProcessor, OTLP gRPC, auto-instrumentação de httpx/openai.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">📈</span> <div><span class="font-medium">Grafana dashboards</span><span class="text-neutral-500 text-sm ml-2">- Templates prontos para Hermes</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Frontend único com 3 datasources (Prometheus, Loki, Tempo) e dashboards de Overview, Per-User e Cost.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Dashboards prontos reduzem MTTR — quem olha 3 painéis bem desenhados resolve mais rápido que quem grep'a log.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">PromQL para RED, heatmaps, drill-down para Tempo, templates do grafana.com (ID 20100).</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">🎯</span> <div><span class="font-medium">SLOs práticos</span><span class="text-neutral-500 text-sm ml-2">- Latência P95, error rate, custo</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Promessa numérica (P95 &lt; 3s, error &lt; 1%, custo/req &lt; $0.02) em janelas rolling com error budget definido.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Sem SLO, alertas viram ruído; com SLO, alertas atacam só quando o budget queima rápido.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">SLI vs SLO, error budget, burn rate multi-window, Sloth/Pyrra para geração de regras.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">🚨</span> <div><span class="font-medium">Alerting</span><span class="text-neutral-500 text-sm ml-2">- PagerDuty, ntfy, Discord webhook</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Roteamento por severidade (page vs ticket) via Alertmanager para ntfy, Discord webhook ou PagerDuty.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Alerta sem ação é ruído; cada alerta precisa de severidade clara, runbook e owner.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">burn-rate alerts, repeat_interval, runbook annotation, cardinality bomb (NUNCA user_id em label).</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">🔍</span> <div><span class="font-medium">Distributed tracing</span><span class="text-neutral-500 text-sm ml-2">- Seguir request multi-hop</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Árvore com timing exato de cada span: webhook → router → 3 LLM calls → sandbox → tool → S3.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Reduz MTTR de horas para minutos: heatmap mostra a tool culpada, trace confirma a root cause em segundos.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">trace_id propagação, log↔trace correlation, Grafana Tempo, span attributes.</p></div> </div> </div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button onclick="openModal('modal-5-3')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button> <a href="modulo-5-3.html" class="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition-colors">Ver Completo</a> </div> </div> <div id="modulo-5-4" class="bg-dark-800 rounded-xl border border-dark-600 mb-6"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold">5.4</span><span class="text-xs text-neutral-500">~55 min</span></div> <h3 class="text-2xl font-bold mb-2">🔁 CI/CD para Hermes Agent</h3> <p class="text-neutral-400 text-sm">GitHub Actions buildando + testando skills + deploy automático no AWS/Docker/Modal. Profissionaliza o ciclo de release.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">🏗️</span> <div><span class="font-medium">Pipeline anatomy</span><span class="text-neutral-500 text-sm ml-2">- Build, test, security, deploy</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">7 estágios canônicos: lint, unit, eval, security, build, deploy staging, deploy prod com canary.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Cada estágio é um quality gate; ordenação correta faz pipeline falhar rápido e barato.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Fail fast, artefato imutável, deploy declarativo, concurrency groups.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">✅</span> <div><span class="font-medium">Testes de skill</span><span class="text-neutral-500 text-sm ml-2">- Eval framework, regressão semântica</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Suite de avaliação (promptfoo/Inspect) que roda casos representativos medindo fidelidade, safety e latência.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Teste unit não pega regressão de prompt; eval bloqueia PR que degrada qualidade semântica.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Pass rate, regression delta, cost per eval, llm-rubric assertions.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">🔒</span> <div><span class="font-medium">Security gates</span><span class="text-neutral-500 text-sm ml-2">- pip-audit, secrets scan, SAST</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">3 scans obrigatórios em todo PR: dependências (pip-audit), secrets (gitleaks), SAST (bandit/Semgrep).</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Rápidos e baratos; o custo de não ter é uma chave AWS no histórico do git.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">SARIF upload, ::add-mask::, OIDC para credenciais, scan no PR e no main.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">🐳</span> <div><span class="font-medium">Build &amp; push</span><span class="text-neutral-500 text-sm ml-2">- Docker multi-arch, registry</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Dockerfile multi-stage (builder + runtime slim) + buildx multi-arch (amd64+arm64) + push ECR/GHCR.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Imagem menor = cold start mais rápido; arm64 destrava Graviton (~20% mais barato).</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">buildx QEMU, cache-from/to gha, provenance + SBOM, healthcheck no Dockerfile.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">🚀</span> <div><span class="font-medium">Deploy strategies</span><span class="text-neutral-500 text-sm ml-2">- Blue/green, canary, rolling</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Canary (5% → 25% → 100%) com SLO watch entre etapas é o default sensato; B/G é overkill para stateless.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Reduz blast radius — quando algo dá errado, só 5% dos usuários veem.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">ECSCanary10Percent5Minutes, feature flags, healthcheck profundo, janela diurna.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">🔙</span> <div><span class="font-medium">Rollback automático</span><span class="text-neutral-500 text-sm ml-2">- Health check failed → revert</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">CodeDeploy/Argo/Spinnaker faz auto-revert quando alarm CloudWatch dispara (error, latência, sandbox fail).</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Reverter em &lt;2 min &gt; diagnosticar em &gt;30 min. Treine como game day mensal.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">--auto-rollback-configuration, alarms compostos, deployment group, post-deploy SLO watch.</p></div> </div> </div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button onclick="openModal('modal-5-4')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button> <a href="modulo-5-4.html" class="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition-colors">Ver Completo</a> </div> </div> </main> <div id="modal-5-1" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()"> <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"> <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"> <div class="flex items-center space-x-3"><span class="text-teal-400 font-bold">5.1</span><span class="font-semibold">Backends de execução</span></div> <button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button> </div> <iframe src="modulo-5-1.html" class="flex-1 w-full rounded-b-xl"></iframe> </div> </div> <div id="modal-5-2" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()"> <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"> <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"> <div class="flex items-center space-x-3"><span class="text-teal-400 font-bold">5.2</span><span class="font-semibold">AWS Bedrock AgentCore</span></div> <button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button> </div> <iframe src="modulo-5-2.html" class="flex-1 w-full rounded-b-xl"></iframe> </div> </div> <div id="modal-5-3" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()"> <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"> <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"> <div class="flex items-center space-x-3"><span class="text-teal-400 font-bold">5.3</span><span class="font-semibold">Observabilidade em produção</span></div> <button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button> </div> <iframe src="modulo-5-3.html" class="flex-1 w-full rounded-b-xl"></iframe> </div> </div> <div id="modal-5-4" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()"> <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"> <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"> <div class="flex items-center space-x-3"><span class="text-teal-400 font-bold">5.4</span><span class="font-semibold">CI/CD para Hermes Agent</span></div> <button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button> </div> <iframe src="modulo-5-4.html" class="flex-1 w-full rounded-b-xl"></iframe> </div> </div> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Hermes Agent · Curso Completo · Arckhé · 2026</p> </div> </footer> <script> function toggleTopic(button) {
     const item = button.closest('.topic-item');
     const exp = item.querySelector('.topic-explanation');
     const card = button.closest('.bg-dark-800');
@@ -666,7 +49,45 @@
     dIcon.classList.toggle('hidden'); lIcon.classList.toggle('hidden');
     html.classList.toggle('dark');
     localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
-  });
-</script>
-</body>
-</html>
+  }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
